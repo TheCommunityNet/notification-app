@@ -27,12 +27,9 @@ import javax.inject.Inject
 class HomeViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val comnetRepository: ComnetRepository,
-    private val deviceIdRepository: DeviceIdRepository,
-    private val sharedPreferences: SharedPreferences,
 ) : ViewModel() {
 
     companion object {
-        private const val KEY_REFERRED = "is_referred"
     }
 
     private val _activeVoucherState = MutableStateFlow<Result<Voucher?>>(Result.Initial)
