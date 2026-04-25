@@ -3,6 +3,8 @@ package wiki.comnet.broadcaster.app.up
 
 import android.content.Context
 import android.util.Log
+import wiki.comnet.broadcaster.app.up.RaiseAppToForegroundFactory.getInstance
+import wiki.comnet.broadcaster.app.up.RaiseAppToForegroundFactory.remove
 
 /**
  * [RaiseAppToForeground] Factory, to avoid having one service connection per push message
@@ -35,6 +37,7 @@ object RaiseAppToForegroundFactory {
             instances.remove(app)
         }
     }
+
     private val instances: MutableMap<String, RaiseAppToForeground> = mutableMapOf()
     private const val TAG = "ComnetUpRaiseFgFactory"
 }

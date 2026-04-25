@@ -107,7 +107,11 @@ import java.util.concurrent.TimeUnit
  * @see RaiseAppToForegroundFactory For singleton management of instances per app.
  * @see Distributor.sendMessage Entry point for sending UnifiedPush messages.
  */
-class RaiseAppToForeground(private val context: Context, private val app: String, private val onUnbound: () -> Unit) : ServiceConnection, Runnable {
+class RaiseAppToForeground(
+    private val context: Context,
+    private val app: String,
+    private val onUnbound: () -> Unit,
+) : ServiceConnection, Runnable {
     class Message(val token: String, val content: ByteArray)
 
     private enum class Bound {
@@ -179,7 +183,8 @@ class RaiseAppToForeground(private val context: Context, private val app: String
      * @return `true` if the app is in Foreground importance
      */
     private fun checkForeground(): Boolean {
-        val appProcesses = (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).runningAppProcesses
+        val appProcesses =
+            (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).runningAppProcesses
         for (appProcess in appProcesses) {
             if (appProcess.importance in foregroundImportance) {
                 Log.i(TAG, "Found foreground process: ${appProcess.processName}")
