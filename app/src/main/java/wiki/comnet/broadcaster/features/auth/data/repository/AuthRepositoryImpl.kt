@@ -114,11 +114,19 @@ class AuthRepositoryImpl @Inject constructor(
                 ComNetLog.e(TAG, "Failed to refresh token on load - auth rejected (${e.code()})", e)
             } else {
                 restoreCachedAuthState()
-                ComNetLog.e(TAG, "Failed to refresh token on load - transient error (${e.code()}), restoring cached state", e)
+                ComNetLog.e(
+                    TAG,
+                    "Failed to refresh token on load - transient error (${e.code()}), restoring cached state",
+                    e
+                )
             }
         } catch (e: Exception) {
             restoreCachedAuthState()
-            ComNetLog.e(TAG, "Failed to refresh token on load - network error, restoring cached state", e)
+            ComNetLog.e(
+                TAG,
+                "Failed to refresh token on load - network error, restoring cached state",
+                e
+            )
         }
     }
 
@@ -274,7 +282,8 @@ class AuthRepositoryImpl @Inject constructor(
         val cachedToken = sharePreferenceRepository.getAuthToken()
         val cachedProfile = sharePreferenceRepository.getAuthProfile()
         if (cachedToken != null && cachedProfile != null) {
-            _authState.value = Result.Success(AuthState(token = cachedToken, profile = cachedProfile))
+            _authState.value =
+                Result.Success(AuthState(token = cachedToken, profile = cachedProfile))
         } else {
             _authState.value = Result.Initial
         }
