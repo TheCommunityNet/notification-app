@@ -93,6 +93,7 @@ class HomeViewModel @Inject constructor(
                         _toastMessage.emit("ရည်ညွှန်းသူတင်သွင်းပြီးပါပြီ")
                         activeVoucher()
                     }
+
                     is Result.Error -> _referState.value = Result.Error(result.exception)
                 }
             }

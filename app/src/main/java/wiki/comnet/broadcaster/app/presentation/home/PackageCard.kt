@@ -50,6 +50,7 @@ import wiki.comnet.broadcaster.R
 import wiki.comnet.broadcaster.app.presentation.component.ThemeText
 import wiki.comnet.broadcaster.core.common.Result
 import wiki.comnet.broadcaster.features.comnet.domain.model.Voucher
+import wiki.comnet.broadcaster.ui.theme.Amber900
 import java.util.Locale.getDefault
 
 @Composable
@@ -76,7 +77,8 @@ fun PackageCard(
                     start.linkTo(parent.start)
                 },
                 style = TextStyle(
-                    color = Color(0XE6FFFFFF),
+//                    color = Color(0XE6FFFFFF),
+                    color = Amber900.copy(alpha = 0.6f),
                     fontSize = 12.sp,
                     letterSpacing = 1.25.sp,
                 ),
@@ -107,7 +109,8 @@ fun PackageCard(
                 style = TextStyle(
                     color = when (activeVoucherState is Result.Error) {
                         true -> Color(0xFFE53935)
-                        else -> Color(0XFFFFFFFF)
+//                        else -> Color(0XFFFFFFFF)
+                        else -> Amber900
                     },
                     fontSize = 20.sp,
                     lineHeight = 28.sp,
@@ -184,10 +187,12 @@ fun PackageCard(
 
             if (activeVoucherState is Result.Error) {
                 ThemeText(
-                    modifier = Modifier.constrainAs(activePlanError) {
-                        top.linkTo(plan.bottom, margin = 2.dp)
-                        start.linkTo(plan.start)
-                    }.fillMaxWidth(),
+                    modifier = Modifier
+                        .constrainAs(activePlanError) {
+                            top.linkTo(plan.bottom, margin = 2.dp)
+                            start.linkTo(plan.start)
+                        }
+                        .fillMaxWidth(),
                     text = activeVoucherState.exception.message ?: "Unknown Error",
                     maxLines = 3,
                     color = Color(0xFFE53935),
@@ -196,11 +201,13 @@ fun PackageCard(
                 )
 
                 TextButton(
-                    modifier = Modifier.constrainAs(activeRetryButton) {
-                        bottom.linkTo(parent.bottom, margin = (-14).dp)
-                        start.linkTo(parent.start, margin = 12.dp)
-                        end.linkTo(parent.end, margin = 12.dp)
-                    }.fillMaxWidth(),
+                    modifier = Modifier
+                        .constrainAs(activeRetryButton) {
+                            bottom.linkTo(parent.bottom, margin = (-14).dp)
+                            start.linkTo(parent.start, margin = 12.dp)
+                            end.linkTo(parent.end, margin = 12.dp)
+                        }
+                        .fillMaxWidth(),
                     colors = ButtonDefaults.textButtonColors().copy(
                         contentColor = Color(0XFFFFFFFF),
                         disabledContentColor = Color.White.copy(
@@ -290,7 +297,8 @@ fun Timer(
         text = text,
         modifier = modifier,
         style = TextStyle(
-            color = Color(0XFFFFFFFF),
+//            color = Color(0XFFFFFFFF),
+            color = Amber900,
             fontSize = 18.sp,
             letterSpacing = 1.25.sp,
         ),
