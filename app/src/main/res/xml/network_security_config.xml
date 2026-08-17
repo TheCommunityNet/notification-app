@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+      Some Android device builds have incomplete CA stores.
+      If they miss ISRG Root X1, your Let's Encrypt certificate chain fails with:
+      "Trust anchor for certification path not found".
+    -->
+    <domain-config>
+        <domain includeSubdomains="true">comnet.wiki</domain>
+        <trust-anchors>
+            <!-- Let's Encrypt root certificate -->
+            <certificates src="@raw/isrg_root_x1" />
+            <!-- Keep all system CAs too -->
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

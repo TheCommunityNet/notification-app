@@ -22,11 +22,11 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = 14
-        versionName = "2.4"
+        versionName = "2.8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-         manifestPlaceholders["appAuthRedirectScheme"] = ""
+        manifestPlaceholders["appAuthRedirectScheme"] = ""
 
 //        buildConfigField("String", "SOCKET_URL", "\"wss://websocket.eido-tech.club/socket/websocket\"")
 //        buildConfigField("String", "KEYCLOAK_ENDPOINT", "\"https://keycloak.eido-tech.club\"")

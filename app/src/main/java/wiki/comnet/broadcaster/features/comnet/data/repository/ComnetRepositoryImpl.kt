@@ -32,6 +32,8 @@ class ComnetRepositoryImpl @Inject constructor(
                             Voucher(
                                 id = it.id,
                                 name = it.name,
+                                totalDataQuotaBytes = it.totalDataQuotaBytes,
+                                usedDataQuotaBytes = it.usedDataQuotaBytes,
                                 expiredIn = it.expiredIn,
                                 expiredAt = it.expiredAt
                             )
@@ -58,6 +60,8 @@ class ComnetRepositoryImpl @Inject constructor(
                         Voucher(
                             id = voucher.data.id,
                             name = voucher.data.name,
+                            totalDataQuotaBytes = voucher.data.totalDataQuotaBytes,
+                            usedDataQuotaBytes = voucher.data.usedDataQuotaBytes,
                             expiredIn = voucher.data.expiredIn,
                             expiredAt = voucher.data.expiredAt
                         )

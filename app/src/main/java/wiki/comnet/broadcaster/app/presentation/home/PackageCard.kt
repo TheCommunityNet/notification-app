@@ -1,5 +1,6 @@
 package wiki.comnet.broadcaster.app.presentation.home
 
+import android.text.format.Formatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -40,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -68,7 +70,7 @@ fun PackageCard(
         ConstraintLayout(
             modifier = Modifier.fillMaxSize()
         ) {
-            val (_, planHeader, plan, remaining, input, activateButton, activePlanError, activeRetryButton) = createRefs()
+            val (_, planHeader, plan, dataQuota, remaining, input, activateButton, activePlanError, activeRetryButton) = createRefs()
 
             Text(
                 text = stringResource(R.string.package_title),
@@ -77,8 +79,8 @@ fun PackageCard(
                     start.linkTo(parent.start)
                 },
                 style = TextStyle(
-//                    color = Color(0XE6FFFFFF),
-                    color = Amber900.copy(alpha = 0.6f),
+                    color = Color(0XE6FFFFFF),
+//                    color = Amber900.copy(alpha = 0.6f),
                     fontSize = 12.sp,
                     letterSpacing = 1.25.sp,
                 ),
@@ -109,14 +111,36 @@ fun PackageCard(
                 style = TextStyle(
                     color = when (activeVoucherState is Result.Error) {
                         true -> Color(0xFFE53935)
-//                        else -> Color(0XFFFFFFFF)
-                        else -> Amber900
+                        else -> Color(0XFFFFFFFF)
+//                        else -> Amber900
                     },
                     fontSize = 20.sp,
                     lineHeight = 28.sp,
                     letterSpacing = 1.25.sp,
                 ),
             )
+
+            if (activeVoucherState is Result.Success && activeVoucherState.data != null) {
+                val voucher = activeVoucherState.data
+                val context = LocalContext.current
+
+                Text(
+                    text = stringResource(
+                        R.string.package_data_quota,
+                        Formatter.formatShortFileSize(context, voucher.usedDataQuotaBytes),
+                        Formatter.formatShortFileSize(context, voucher.totalDataQuotaBytes),
+                    ),
+                    modifier = Modifier.constrainAs(dataQuota) {
+                        top.linkTo(plan.bottom, margin = 4.dp)
+                        start.linkTo(plan.start)
+                    },
+                    style = TextStyle(
+                        color = Color.White.copy(alpha = 0.85f),
+                        fontSize = 14.sp,
+                        letterSpacing = 0.5.sp,
+                    ),
+                )
+            }
 
             if (activeVoucherState is Result.Success && activeVoucherState.data == null) {
                 var code by remember { mutableStateOf("") }
@@ -297,8 +321,8 @@ fun Timer(
         text = text,
         modifier = modifier,
         style = TextStyle(
-//            color = Color(0XFFFFFFFF),
-            color = Amber900,
+            color = Color(0XFFFFFFFF),
+//            color = Amber900,
             fontSize = 18.sp,
             letterSpacing = 1.25.sp,
         ),
@@ -351,6 +375,7 @@ fun ActivateButton(
 @Composable
 fun BaseCard(
     modifier: Modifier,
+    shape: RoundedCornerShape = RoundedCornerShape(18.dp),
     content: @Composable BoxScope.() -> Unit,
 ) {
     Box(
@@ -374,7 +399,7 @@ fun BaseCard(
                     start = Offset(0f, 0f),
                     end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
                 ),
-                shape = RoundedCornerShape(18.dp),
+                shape = shape,
             )
             .clipToBounds()
     ) {

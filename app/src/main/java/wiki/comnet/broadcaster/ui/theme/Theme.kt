@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 val Amber900 = Color(0xFF451a03)
+val Amber950 = Color(0xFF451A03)
 
 private val DarkColorScheme = darkColorScheme(
     primary = Purple80,

@@ -15,13 +15,18 @@ import android.util.Log
  * You should see a popup to select the default distributor.
  * See https://unifiedpush.org/developers/spec/android/#link-activity
  */
-class LinkActivity: Activity() {
+class LinkActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         intent?.data?.run {
             Log.d(TAG, "Received request for $callingPackage")
             val intent = Intent("org.unifiedpush.register.dummy_app")
-            val pendingIntent = PendingIntent.getBroadcast(this@LinkActivity, 0, intent, PendingIntent.FLAG_IMMUTABLE)
+            val pendingIntent = PendingIntent.getBroadcast(
+                this@LinkActivity,
+                0,
+                intent,
+                PendingIntent.FLAG_IMMUTABLE
+            )
             val result = Intent().apply {
                 putExtra(EXTRA_PI, pendingIntent)
             }

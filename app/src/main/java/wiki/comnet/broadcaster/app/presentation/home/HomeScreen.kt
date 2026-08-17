@@ -146,34 +146,17 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            val referState by homeViewModel.referState.collectAsState()
-            ReferCard(
-                modifier = Modifier.padding(horizontal = 16.dp),
-                referState = referState,
-                onSubmit = { code -> homeViewModel.submitReferCode(code) },
-            )
+            // val referState by homeViewModel.referState.collectAsState()
+            // ReferCard(
+            //     modifier = Modifier.padding(horizontal = 16.dp),
+            //     referState = referState,
+            //     onSubmit = { code -> homeViewModel.submitReferCode(code) },
+            // )
         }
 
         Spacer(
             modifier = Modifier.weight(1f)
         )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.End,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            TextButton(
-                onClick = { homeViewModel.triggerLogSync() },
-            ) {
-                ThemeText(
-                    text = "မှတ်တမ်းပို့ပါ",
-                    fontSize = 12.sp,
-                    color = Color(0x80000000),
-                )
-            }
-        }
         AppVersionNumber(
             modifier = Modifier.padding(top = 8.dp, bottom = 8.dp)
         )

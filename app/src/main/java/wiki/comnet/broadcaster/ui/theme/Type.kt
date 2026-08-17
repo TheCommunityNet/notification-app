@@ -18,6 +18,18 @@ val MyanmarFont = FontFamily(
     Font(R.font.noto_sans_myanmar_thin, FontWeight.Thin)
 )
 
+val WaloneFont = FontFamily(
+    Font(R.font.walone_bold, FontWeight.Black),
+    Font(R.font.walone_bold, FontWeight.Bold),
+    Font(R.font.walone_bold, FontWeight.ExtraBold),
+    Font(R.font.walone_thin, FontWeight.ExtraLight),
+    Font(R.font.walone_regular, FontWeight.Light),
+    Font(R.font.walone_regular, FontWeight.Medium),
+    Font(R.font.walone_regular, FontWeight.Normal),
+    Font(R.font.walone_bold, FontWeight.SemiBold),
+    Font(R.font.walone_thin, FontWeight.Thin)
+)
+
 var InterFont = FontFamily(
     Font(R.font.inter_black, FontWeight.Black),
     Font(R.font.inter_bold, FontWeight.Bold),
