@@ -1,7 +1,10 @@
 package wiki.comnet.broadcaster.core.utils
 
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Build
+
+private const val PLAY_STORE_PACKAGE_NAME = "com.android.vending"
 
 fun getVersionName(context: Context): String? {
     return context.packageManager.getPackageInfo(
@@ -28,6 +31,24 @@ fun getOsVersion(): String {
 
 fun getAndroidVersion(): String {
     return Build.VERSION.RELEASE
+}
+
+fun isPlayStoreSupported(context: Context): Boolean {
+    return try {
+        val applicationInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.packageManager.getApplicationInfo(
+                PLAY_STORE_PACKAGE_NAME,
+                PackageManager.ApplicationInfoFlags.of(0)
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            context.packageManager.getApplicationInfo(PLAY_STORE_PACKAGE_NAME, 0)
+        }
+
+        applicationInfo.enabled
+    } catch (_: PackageManager.NameNotFoundException) {
+        false
+    }
 }
 
 private fun getCustomOsName(): String? {

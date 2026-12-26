@@ -24,6 +24,7 @@ import wiki.comnet.broadcaster.core.utils.getDeviceModel
 import wiki.comnet.broadcaster.core.utils.getOsType
 import wiki.comnet.broadcaster.core.utils.getOsVersion
 import wiki.comnet.broadcaster.core.utils.getVersionName
+import wiki.comnet.broadcaster.core.utils.isPlayStoreSupported
 import wiki.comnet.broadcaster.features.logging.ComNetLog
 import wiki.comnet.broadcaster.features.websocket.constant.WebsocketConfig
 import wiki.comnet.broadcaster.features.websocket.domain.model.WebSocketMessage
@@ -76,6 +77,7 @@ class WebSocketRepositoryImpl @Inject constructor(
                 "os_type" to getOsType(),
                 "os_version" to getOsVersion(),
                 "android_version" to getAndroidVersion(),
+                "playstore_supported" to isPlayStoreSupported(context),
             )
         ).apply {
             reconnectAfterMs = { tries ->
