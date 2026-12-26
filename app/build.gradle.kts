@@ -21,8 +21,8 @@ android {
         applicationId = "wiki.comnet.broadcaster"
         minSdk = 24
         targetSdk = 36
-        versionCode = 14
-        versionName = "2.8"
+        versionCode = 17
+        versionName = "3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
